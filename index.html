@@ -24,34 +24,31 @@
     <main class="container">
       <section id="menu">
         <h2>Today's Menu</h2>
-        <div id="menu-grid" class="grid"></div>
+        <p id="availability" role="status"></p>
+        <div id="menu-grid" class="grid" aria-busy="true">Loading the menu…</div>
+        <a href="#order" id="cart-link" hidden></a>
       </section>
 
-      <section id="order">
+      <section id="order" hidden>
         <div class="order-heading">
           <h2>Your Order</h2>
           <button id="clear-cart-btn" type="button" class="btn btn-secondary">Clear Cart</button>
         </div>
         <div id="cart-items" class="card"></div>
-        <p id="cart-total" class="total">Total: $0.00</p>
-
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
-
+        <p id="cart-total" aria-live="polite" class="total">Total: $0.00</p>
 
         <form
           id="checkout-form"
           class="card form"
-          action="https://formspree.io/f/xlgwdkbv"
+          action="/api/orders"
           method="POST"
         >
           <h3>Checkout</h3>
-
-          <!-- Optional, but strongly recommended -->
-          <input type="hidden" name="_subject" value="New Order — The Good Batch Bakery" />
+          <p class="muted">Send your request and we’ll contact you to confirm availability.</p>
 
           <label>
             Name
-            <input type="text" name="name" required />
+            <input type="text" name="name" maxlength="100" required />
           </label>
 
           <label>
@@ -61,17 +58,14 @@
 
           <label>
             Phone
-            <input type="tel" name="phone" required />
+            <input type="tel" name="phone" maxlength="40" required />
           </label>
 
           <label>
             Notes
-            <textarea name="notes" rows="3" placeholder="e.g., I would like these by Saturday, Pickup at 4pm"></textarea>
+            <textarea name="notes" maxlength="1000" rows="3" placeholder="e.g., I would like these by Saturday, Pickup at 4pm"></textarea>
           </label>
 
-          <!-- We'll fill these with JS right before submitting -->
-          <input type="hidden" name="order_items" id="order-items-field" />
-          <input type="hidden" name="order_total" id="order-total-field" />
           <input
             type="text"
             name="_gotcha"
@@ -80,18 +74,17 @@
             autocomplete="off"
           />
 
-          <button type="submit" class="btn">Submit Order</button>
+          <button type="submit" class="btn" disabled>Submit Order</button>
           <p id="order-status" class="status" aria-live="polite"></p>
         </form>
 
       </section>
     </main>
 
-    
-
     <footer>
       <div class="container">
         <p>© <span id="year"></span> The Good Batch Bakery </p>
+        <a href="/manage">Bakery manager</a>
       </div>
     </footer>
 

@@ -1,0 +1,9 @@
+{
+  "name": "good-batch-bakery",
+  "compatibility_date": "2026-12-08",
+  "main": "worker.mjs",
+  "assets": { "directory": "./dist" },
+  "build": { "command": "sh build.sh" },
+  "durable_objects": { "bindings": [{ "name": "SHOP", "class_name": "Bakery" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bakery"] }]
+}
