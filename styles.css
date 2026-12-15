@@ -248,3 +248,40 @@ footer {
     align-items: center;
   }
 }
+
+/* Keep the order shortcut visible as the menu scrolls. */
+#menu { position: relative; }
+#menu-grid .card { display: flex; flex-direction: column; }
+#menu-grid h3 { margin-bottom: 0; }
+#menu-grid button { align-self: flex-start; margin-top: auto; }
+#cart-link:not([hidden]) {
+  display: block; position: sticky; bottom: max(12px, env(safe-area-inset-bottom));
+  width: fit-content; margin: 1rem auto 0; padding: .85rem 1.4rem;
+  background: #663721; color: white; text-decoration: none; font-weight: 700;
+  box-shadow: 0 4px 14px #49261030; border-radius: 2rem;
+}
+.btn { min-height: 44px; background-color: #91421c; }
+:focus-visible { outline: 3px solid #763e22; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .brand-banner { padding-block: 1rem; }
+  main { padding-top: .5rem; }
+  input, select, textarea { font-size: 16px; }
+}
+[hidden] { display: none !important; }
+.manager { max-width: 720px; padding-block: 24px; }
+.manager h1 { margin: 24px 0 8px; font-family: Georgia, serif; }
+.manager a, footer a { color: #763e22; }
+.manager .card { margin: 12px 0; overflow-wrap: anywhere; }
+.manager button:not(.btn) { background: #fff; border: 1px solid #cdad96; border-radius: 12px; color: #663721; padding: 10px 14px; font: inherit; min-height: 44px; cursor: pointer; }
+.manager button[aria-pressed=true] { background: #663721; color: #fff; }
+.manager .tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.manager .card img { float: right; width: 80px; height: 80px; object-fit: cover; border-radius: 14px; }
+.manager dialog { padding: 22px; color: inherit; border: 0; border-radius: 18px; max-height: 90dvh; width: min(94%, 500px); }
+.manager dialog::backdrop { background: #33140088; }
+.manager input, .manager textarea { min-width: 0; max-width: 100%; font-size: 16px; }
+.manager input[type=checkbox] { width: 20px; height: 20px; vertical-align: middle; }
+#preview { max-height: 180px; max-width: 100%; }
+#editError:empty { display: none; }
+.quantity { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.quantity button { min-width: 44px; }
+#cart-items .item-title { flex-wrap: wrap; margin: 6px 0; }
